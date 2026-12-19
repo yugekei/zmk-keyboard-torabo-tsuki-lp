@@ -12,10 +12,12 @@
  * レイヤー
  *   0 BASE  : 普段
  *   1 MOVE  : 左親指・外を押している間（矢印・Home/End・スクロール）
- *   2 NUM   : 左親指 Space の長押し（数字・記号、JIS配列で出る文字に合わせてある）
- *   3 FN    : 右親指 Enter の長押し（F1-F12・Bluetooth・音量）
+ *   2 NUM   : 左親指 Space の長押し。右手＝テンキーと記号。左下の一番左のキーで固定／解除
+ *   3 FN    : 右親指 Enter の長押し（F1-F12・Bluetooth・音量。数字の段はレイヤー2と同じ記号）
  *   ※右親指の一番外側（キー位置61）はボールでキーがないので、どのレイヤーも空けてある
  *   4 MOUSE : ボールを動かすと自動で入る（右手でクリック・スクロール）
+ *
+ *   ※0の右隣（キー位置11）はスイッチが効かないので、伸ばし棒は中段の一番外側にも置いてある（直ったとき用に11も「-」のまま）
  */
 
 / {
@@ -50,9 +52,9 @@
             bindings = <
 &kp ESC    &kp N1     &kp N2     &kp N3    &kp N4    &kp N5                                                              &kp N6       &kp N7    &kp N8     &kp N9    &kp N0                &kp MINUS
 &kp TAB    &kp Q      &kp W      &kp E     &kp R     &kp T                                                               &kp Y        &kp U     &kp I      &kp O     &kp P                 &kp BSPC
-&kp LCTRL  &kp A      &kp S      &kp D     &kp F     &kp G             &mkp LCLK              &mkp RCLK                  &kp H        &kp J     &kp K      &kp L     &kp SEMI              &kp SQT
+&kp LCTRL  &kp A      &kp S      &kp D     &kp F     &kp G             &mkp LCLK              &mkp RCLK                  &kp H        &kp J     &kp K      &kp L     &kp SQT               &kp MINUS
 &kp LSHFT  &kp Z      &kp X      &kp C     &kp V     &kp B             &kp SPACE              &kp RET                    &kp N        &kp M     &kp COMMA  &kp DOT   &mt RIGHT_SHIFT FSLH  &kp RSHFT
-&kp LCTRL  &kp GRAVE  &kp LGUI   &kp LALT  &mo 1     &thumb_lt 2 SPACE &thumb_mt LSHFT INT5   &thumb_mt RSHFT INT4       &thumb_lt 3 ENTER  &none     &kp RALT   &kp RGUI  &kp RCTRL             &kp RCTRL
+&tog 2     &kp GRAVE  &kp LGUI   &kp LALT  &mo 1     &thumb_lt 2 SPACE &thumb_mt LSHFT INT5   &thumb_mt RSHFT INT4       &thumb_lt 3 ENTER  &none     &kp RALT   &kp RGUI  &kp RCTRL             &kp RCTRL
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
@@ -77,30 +79,33 @@
             >;
         };
 
-        /* 右手の記号は JIS 設定の Windows で出る文字（コメント）に合わせてある */
+        /* 記号は JIS 設定の Windows で出る文字
+         *   数字の段 左: ` ¥ | \ ^      右: ~ ( ) ? ;
+         *   上段 右 : 「 7 8 9 @ Del
+         *   中段 右 : / 」 4 5 6 * -     （/ は内側の縦列）
+         *   下段 右 : = _ 1 2 3 . +      （= は内側の縦列）
+         *   右親指  : 内側 0、真ん中 Tab
+         */
         layer_2 {
             display-name = "Num";
             bindings = <
-&trans  &trans        &trans        &trans        &trans        &trans                        &trans          &trans         &trans          &trans        &trans        &trans
-&trans  &kp LS(N1)    &kp LS(N2)    &kp LS(N3)    &kp LS(N4)    &kp LS(N5)                    &kp LS(N6)      &kp LS(FSLH)   &kp LS(N8)      &kp LS(N9)    &kp LS(N7)    &kp DEL
-&trans  &kp N1        &kp N2        &kp N3        &kp N4        &kp N5      &trans  &trans    &kp RBKT        &kp MINUS      &kp BSLH        &kp LS(MINUS) &kp LS(SEMI)  &kp LS(SQT)
-&trans  &kp N6        &kp N7        &kp N8        &kp N9        &kp N0      &trans  &trans    &kp LBKT        &kp LS(INT1)   &kp LS(EQUAL)   &kp INT3      &kp FSLH      &kp LS(INT3)
-&trans  &trans        &trans        &trans        &trans        &trans      &trans  &trans    &kp TAB         &trans         &trans          &trans        &trans        &trans
+&trans  &kp LS(LBKT)  &kp INT3      &kp LS(INT3)  &kp INT1      &kp EQUAL                     &kp LS(EQUAL)   &kp LS(N8)     &kp LS(N9)      &kp LS(FSLH)  &kp SEMI      &trans
+&trans  &trans        &trans        &trans        &trans        &trans                        &kp RBKT        &kp N7         &kp N8          &kp N9        &kp LBKT      &kp DEL
+&trans  &trans        &trans        &trans        &trans        &trans      &trans  &kp FSLH  &kp BSLH        &kp N4         &kp N5          &kp N6        &kp LS(SQT)   &kp MINUS
+&trans  &trans        &trans        &trans        &trans        &trans      &trans  &kp LS(MINUS) &kp LS(INT1) &kp N1       &kp N2          &kp N3        &kp DOT       &kp LS(SEMI)
+&trans  &trans        &trans        &trans        &trans        &trans      &trans  &kp N0    &kp TAB         &trans         &trans          &trans        &trans        &trans
 #if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
 &msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
 #elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &kp C_MUTE
 #endif
             >;
-            // 上段右  : &  ?  (  )  '
-            // 中段右  : [「  -ー  ]」  =  +  *
-            // 下段右  : @  _  ~  ¥  /  |
         };
 
         layer_3 {
             display-name = "Fn";
             bindings = <
-&trans  &trans   &trans   &trans  &trans  &trans                      &trans         &trans          &trans         &trans          &trans        &trans
+&trans  &kp LS(LBKT) &kp INT3 &kp LS(INT3) &kp INT1 &kp EQUAL         &kp LS(EQUAL)  &kp LS(N8)      &kp LS(N9)     &kp LS(FSLH)    &kp SEMI      &trans
 &trans  &kp F1   &kp F2   &kp F3  &kp F4  &kp F5                      &bt BT_SEL 0   &bt BT_SEL 1    &bt BT_SEL 2   &bt BT_SEL 3    &trans        &trans
 &trans  &kp F6   &kp F7   &kp F8  &kp F9  &kp F10   &trans  &trans    &out OUT_USB   &out OUT_BLE    &kp C_VOL_DN   &kp C_VOL_UP    &kp C_MUTE    &trans
 &trans  &kp F11  &kp F12  &trans  &trans  &trans    &trans  &trans    &trans         &trans          &trans         &trans          &bt BT_CLR    &trans
